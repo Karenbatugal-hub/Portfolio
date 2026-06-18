@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --bg:#1a1a1a;
+  --bg2:#222222;
+  --bg3:#2a2a2a;
+  --text:#f5f5f5;
+  --text2:#b0b0b0;
+  --accent:#ffffff;
+  --border:#333333;
+  --gold:#c9a84c;
+}
+body{background:var(--bg);color:var(--text);font-family:var(--font-sans),sans-serif;font-size:15px;line-height:1.7;}
+nav{background:var(--bg2);border-bottom:0.5px solid var(--border);padding:0 2rem;display:flex;align-items:center;justify-content:space-between;height:56px;position:sticky;top:0;z-index:100;}
+.nav-logo{font-size:15px;font-weight:500;letter-spacing:0.08em;color:var(--gold);}
+.nav-links{display:flex;gap:0;}
+.nav-links button{background:none;border:none;color:var(--text2);font-size:13px;padding:0 14px;height:56px;cursor:pointer;letter-spacing:0.04em;transition:color 0.2s;}
+.nav-links button:hover,.nav-links button.active{color:var(--accent);}
+.nav-links button.active{border-bottom:2px solid var(--gold);}
+.page{display:none;min-height:calc(100vh - 56px);}
+.page.active{display:block;}
+
+/* HOME */
+.hero{padding:5rem 2rem 4rem;max-width:700px;margin:0 auto;text-align:center;}
+.hero-eyebrow{font-size:12px;letter-spacing:0.15em;color:var(--gold);text-transform:uppercase;margin-bottom:1.5rem;}
+.hero h1{font-size:36px;font-weight:500;line-height:1.2;margin-bottom:1rem;color:var(--accent);}
+.hero-sub{font-size:16px;color:var(--text2);margin-bottom:2.5rem;max-width:520px;margin-left:auto;margin-right:auto;}
+.hero-badges{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:3rem;}
+.badge{background:var(--bg3);border:0.5px solid var(--border);border-radius:20px;padding:6px 14px;font-size:12px;color:var(--text2);letter-spacing:0.04em;}
+.hero-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border);border:0.5px solid var(--border);border-radius:8px;overflow:hidden;max-width:480px;margin:0 auto 3rem;}
+.stat{background:var(--bg2);padding:1.25rem;text-align:center;}
+.stat-num{font-size:28px;font-weight:500;color:var(--gold);line-height:1;}
+.stat-label{font-size:11px;color:var(--text2);margin-top:4px;letter-spacing:0.06em;text-transform:uppercase;}
+.cta-row{display:flex;gap:12px;justify-content:center;}
+.btn-primary{background:var(--gold);color:#1a1a1a;border:none;padding:10px 24px;border-radius:6px;font-size:14px;font-weight:500;cursor:pointer;letter-spacing:0.04em;}
+.btn-secondary{background:none;color:var(--text2);border:0.5px solid var(--border);padding:10px 24px;border-radius:6px;font-size:14px;cursor:pointer;letter-spacing:0.04em;}
+.btn-secondary:hover{color:var(--accent);border-color:var(--text2);}
+.divider{border:none;border-top:0.5px solid var(--border);margin:0 2rem;}
+
+/* ABOUT */
+.section{max-width:700px;margin:0 auto;padding:3rem 2rem;}
+.section-label{font-size:11px;letter-spacing:0.15em;color:var(--gold);text-transform:uppercase;margin-bottom:1.5rem;}
+.section h2{font-size:22px;font-weight:500;margin-bottom:1.5rem;color:var(--accent);}
+.about-summary{font-size:15px;color:var(--text2);line-height:1.8;margin-bottom:2rem;}
+.about-summary strong{color:var(--text);}
+
+/* EXPERIENCE */
+.timeline{display:flex;flex-direction:column;gap:0;}
+.timeline-item{display:grid;grid-template-columns:120px 1fr;gap:1.5rem;padding:1.5rem 0;border-bottom:0.5px solid var(--border);}
+.timeline-item:last-child{border-bottom:none;}
+.tl-date{font-size:12px;color:var(--text2);padding-top:3px;letter-spacing:0.04em;}
+.tl-content h3{font-size:15px;font-weight:500;color:var(--accent);margin-bottom:2px;}
+.tl-company{font-size:13px;color:var(--gold);margin-bottom:10px;}
+.tl-bullets{list-style:none;display:flex;flex-direction:column;gap:6px;}
+.tl-bullets li{font-size:13px;color:var(--text2);padding-left:14px;position:relative;}
+.tl-bullets li::before{content:"—";position:absolute;left:0;color:var(--border);}
+
+/* SKILLS */
+.skills-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem;}
+.skill-card{background:var(--bg2);border:0.5px solid var(--border);border-radius:8px;padding:1.25rem;}
+.skill-card h4{font-size:12px;letter-spacing:0.1em;text-transform:uppercase;color:var(--gold);margin-bottom:12px;}
+.skill-tags{display:flex;flex-wrap:wrap;gap:6px;}
+.skill-tag{background:var(--bg3);border:0.5px solid var(--border);border-radius:4px;padding:4px 10px;font-size:12px;color:var(--text2);}
+.competencies{margin-top:2rem;}
+.comp-grid{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;}
+.comp-tag{background:var(--bg2);border:0.5px solid var(--border);border-radius:4px;padding:5px 12px;font-size:12px;color:var(--text2);}
+
+/* CONTACT */
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:2rem;}
+.contact-card{background:var(--bg2);border:0.5px solid var(--border);border-radius:8px;padding:1.25rem;display:flex;align-items:center;gap:12px;}
+.contact-icon{width:36px;height:36px;background:var(--bg3);border-radius:6px;display:flex;align-items:center;justify-content:center;color:var(--gold);font-size:18px;flex-shrink:0;}
+.contact-label{font-size:11px;color:var(--text2);text-transform:uppercase;letter-spacing:0.08em;}
+.contact-value{font-size:13px;color:var(--accent);margin-top:2px;}
+.avail-bar{background:var(--bg2);border:0.5px solid var(--border);border-radius:8px;padding:1.25rem 1.5rem;display:flex;align-items:center;gap:12px;}
+.avail-dot{width:8px;height:8px;background:#4caf50;border-radius:50%;flex-shrink:0;}
+.avail-text{font-size:13px;color:var(--text2);}
+.avail-text strong{color:var(--accent);}
+</style>
+
+<nav>
+  <div class="nav-logo">KGB</div>
+  <div class="nav-links">
+    <button class="active" onclick="showPage('home',this)">Home</button>
+    <button onclick="showPage('about',this)">About</button>
+    <button onclick="showPage('experience',this)">Experience</button>
+    <button onclick="showPage('skills',this)">Skills</button>
+    <button onclick="showPage('contact',this)">Contact</button>
+  </div>
+</nav>
+
+<div id="home" class="page active">
+  <div class="hero">
+    <div class="hero-eyebrow">Virtual Assistant · Remote Bookkeeping · Admin Support</div>
+    <h1>Karen Gay F. Batugal</h1>
+    <p class="hero-sub">Banking professional with a zero-discrepancy record, now bringing 8+ years of financial accuracy and discipline to remote teams worldwide.</p>
+    <div class="hero-badges">
+      <span class="badge">BSP Regulatory Compliance</span>
+      <span class="badge">Full-Cycle Bookkeeping</span>
+      <span class="badge">AI-Assisted Workflows</span>
+      <span class="badge">Remote Work Ready</span>
+      <span class="badge">AMLA Compliance</span>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><div class="stat-num">8+</div><div class="stat-label">Years Experience</div></div>
+      <div class="stat"><div class="stat-num">0</div><div class="stat-label">Cash Discrepancies</div></div>
+      <div class="stat"><div class="stat-num">300+</div><div class="stat-label">Daily Transactions</div></div>
+    </div>
+    <div class="cta-row">
+      <button class="btn-primary" onclick="showPage('contact',document.querySelectorAll('.nav-links button')[4])">Get in Touch</button>
+      <button class="btn-secondary" onclick="showPage('experience',document.querySelectorAll('.nav-links button')[2])">View Experience</button>
+    </div>
+  </div>
+</div>
+
+<div id="about" class="page">
+  <div class="section">
+    <div class="section-label">About me</div>
+    <h2>Precision-driven. Process-focused. Remote-ready.</h2>
+    <p class="about-summary">
+      With <strong>8+ years in rural banking operations</strong>, I built a career around one non-negotiable standard: zero errors. From processing 300+ daily transactions as a teller, to managing ₱2.5M in daily vault operations as Lead Teller, every role I've held has demanded accuracy under pressure — and I delivered.<br><br>
+      I've independently handled <strong>full-cycle bookkeeping</strong> including general ledger management, bank reconciliations, AP/AR, BIR tax reporting, and payroll — all under strict BSP regulatory compliance. I also supported internal and external audits, maintained AMLA reports, and trained junior staff.<br><br>
+      Now, I'm transitioning into <strong>remote VA and administrative support roles</strong>, bringing that same discipline and financial expertise to distributed teams. I work efficiently with AI tools, accounting software, and collaboration platforms — and I know when and how to use each one to protect accuracy and save time.
+    </p>
+    <div style="background:var(--bg2);border-left:2px solid var(--gold);border-radius:0 6px 6px 0;padding:1rem 1.25rem;">
+      <p style="font-size:14px;color:var(--text2);font-style:italic;">"A banking background isn't just a credential — it's proof that I operate where mistakes have real consequences."</p>
+    </div>
+  </div>
+</div>
+
+<div id="experience" class="page">
+  <div class="section">
+    <div class="section-label">Work history</div>
+    <h2>Career timeline</h2>
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="tl-date">2025 – 2026</div>
+        <div class="tl-content">
+          <h3>Lead Teller</h3>
+          <div class="tl-company">CARD MRI Rizal Bank, Inc.</div>
+          <ul class="tl-bullets">
+            <li>Supervised and mentored a team of 2 tellers, ensuring BSP regulatory adherence</li>
+            <li>Managed daily vault operations handling ₱2.5M in cash with zero discrepancies</li>
+            <li>Ensured AMLA compliance and monitored suspicious transaction reports</li>
+          </ul>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="tl-date">2023 – 2025</div>
+        <div class="tl-content">
+          <h3>Branch Bookkeeper</h3>
+          <div class="tl-company">CARD MRI Rizal Bank, Inc.</div>
+          <ul class="tl-bullets">
+            <li>Maintained accurate general ledger records and performed monthly journal entries</li>
+            <li>Conducted bank reconciliations and resolved discrepancies promptly</li>
+            <li>Processed 1,000 invoices per month across accounts payable and receivable</li>
+            <li>Ensured BIR tax reporting, statutory compliance, and internal controls</li>
+            <li>Supported internal and external audit processes with accurate documentation</li>
+          </ul>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="tl-date">2021 – 2023</div>
+        <div class="tl-content">
+          <h3>Teller</h3>
+          <div class="tl-company">CARD MRI Rizal Bank, Inc.</div>
+          <ul class="tl-bullets">
+            <li>Processed 300+ daily transactions — deposits, withdrawals, loan payments — with zero discrepancies</li>
+            <li>Handled client inquiries and resolved account-related concerns</li>
+            <li>Maintained organized transaction records with full accuracy</li>
+          </ul>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="tl-date">2017 – 2018</div>
+        <div class="tl-content">
+          <h3>Accounts Bookkeeper</h3>
+          <div class="tl-company">Rural Bank of Cauayan, Inc.</div>
+          <ul class="tl-bullets">
+            <li>Handled client inquiries and processed new account openings</li>
+            <li>Recorded daily bank transactions on client ledgers and passbooks</li>
+            <li>Prepared journal entries, bank statements, and certifications</li>
+            <li>Ensured accuracy and compliance of AMLA reports</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div style="margin-top:2rem;background:var(--bg2);border:0.5px solid var(--border);border-radius:8px;padding:1.25rem;">
+      <div style="font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:var(--gold);margin-bottom:8px;">Education</div>
+      <div style="font-size:15px;font-weight:500;color:var(--accent);">BS Business Administration — Major in Marketing Management</div>
+      <div style="font-size:13px;color:var(--text2);margin-top:4px;">University of Saint Louis, Tuguegarao City · Graduated April 2017</div>
+    </div>
+  </div>
+</div>
+
+<div id="skills" class="page">
+  <div class="section">
+    <div class="section-label">Technical skills</div>
+    <h2>Tools & competencies</h2>
+    <div class="skills-grid">
+      <div class="skill-card">
+        <h4>Accounting Software</h4>
+        <div class="skill-tags">
+          <span class="skill-tag">QuickBooks</span>
+          <span class="skill-tag">Xero</span>
+          <span class="skill-tag">ZohoBooks</span>
+          <span class="skill-tag">SAP Business One</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <h4>AI Tools</h4>
+        <div class="skill-tags">
+          <span class="skill-tag">ChatGPT</span>
+          <span class="skill-tag">Claude</span>
+          <span class="skill-tag">Gemini</span>
+          <span class="skill-tag">Copilot</span>
+          <span class="skill-tag">Perplexity</span>
+          <span class="skill-tag">Canva</span>
+          <span class="skill-tag">Notion</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <h4>Office Productivity</h4>
+        <div class="skill-tags">
+          <span class="skill-tag">Word</span>
+          <span class="skill-tag">Excel</span>
+          <span class="skill-tag">PowerPoint</span>
+          <span class="skill-tag">Outlook</span>
+          <span class="skill-tag">Teams</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <h4>Cloud & Collaboration</h4>
+        <div class="skill-tags">
+          <span class="skill-tag">Google Workspace</span>
+          <span class="skill-tag">Zoom</span>
+          <span class="skill-tag">Slack</span>
+          <span class="skill-tag">Discord</span>
+          <span class="skill-tag">Skype</span>
+          <span class="skill-tag">Trello</span>
+        </div>
+      </div>
+    </div>
+    <div class="competencies">
+      <div style="font-size:11px;letter-spacing:0.15em;text-transform:uppercase;color:var(--gold);margin-bottom:12px;">Core competencies</div>
+      <div class="comp-grid">
+        <span class="comp-tag">General Ledger & Accounting</span>
+        <span class="comp-tag">Bank Reconciliation</span>
+        <span class="comp-tag">Financial Reporting</span>
+        <span class="comp-tag">Accounts Payable & Receivable</span>
+        <span class="comp-tag">Cash & Vault Management</span>
+        <span class="comp-tag">BSP Regulatory Compliance</span>
+        <span class="comp-tag">KYC & AML Policies</span>
+        <span class="comp-tag">Tax & Statutory Reporting</span>
+        <span class="comp-tag">Teller Supervision & Training</span>
+        <span class="comp-tag">Internal Controls</span>
+        <span class="comp-tag">Invoice Processing</span>
+        <span class="comp-tag">Data Entry & Record Keeping</span>
+        <span class="comp-tag">AI-Assisted Task Automation</span>
+        <span class="comp-tag">Administrative Support</span>
+        <span class="comp-tag">Remote Support</span>
+        <span class="comp-tag">Executive Assistance</span>
+        <span class="comp-tag">Customer Service</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="contact" class="page">
+  <div class="section">
+    <div class="section-label">Get in touch</div>
+    <h2>Let's work together</h2>
+    <div class="contact-grid">
+      <div class="contact-card">
+        <div class="contact-icon"><i class="ti ti-mail" aria-hidden="true"></i></div>
+        <div>
+          <div class="contact-label">Email</div>
+          <div class="contact-value">karenbatugal.va@gmail.com</div>
+        </div>
+      </div>
+      <div class="contact-card">
+        <div class="contact-icon"><i class="ti ti-phone" aria-hidden="true"></i></div>
+        <div>
+          <div class="contact-label">Phone / WhatsApp</div>
+          <div class="contact-value">+63 970-929-1183</div>
+        </div>
+      </div>
+      <div class="contact-card">
+        <div class="contact-icon"><i class="ti ti-map-pin" aria-hidden="true"></i></div>
+        <div>
+          <div class="contact-label">Location</div>
+          <div class="contact-value">Isabela, Cagayan Valley, PH</div>
+        </div>
+      </div>
+      <div class="contact-card">
+        <div class="contact-icon"><i class="ti ti-world" aria-hidden="true"></i></div>
+        <div>
+          <div class="contact-label">Work Setup</div>
+          <div class="contact-value">Remote — Worldwide</div>
+        </div>
+      </div>
+    </div>
+    <div class="avail-bar">
+      <div class="avail-dot"></div>
+      <div class="avail-text"><strong>Available for remote VA and bookkeeping roles.</strong> Open to full-time, part-time, and project-based engagements.</div>
+    </div>
+  </div>
+</div>
+
+<script>
+function showPage(id,btn){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.nav-links button').forEach(b=>b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  if(btn) btn.classList.add('active');
+}
+</script>
